@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF sang Excel – Mẫu giải ngân NHCSXH</title>
+<style>
+:root{
+  --green:#008b4b;--green-dark:#006b3b;--green-soft:#eaf7ef;
+  --pink:#e5007d;--pink-dark:#c40069;--pink-soft:#fff0f7;
+  --ink:#20352b;--muted:#687b70;--line:#d4e8dc;--red:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#edf8f1 0%,#f7fbf8 48%,#f1f7f3 100%);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+.wrap{max-width:1080px;margin:30px auto;padding:0 18px}
+.top{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--green-dark) 0%,var(--green) 68%,#00a45b 100%);color:#fff;padding:29px 32px 25px;border-radius:18px 18px 0 0;border-bottom:5px solid var(--pink);box-shadow:0 10px 28px rgba(0,107,59,.13)}
+.top:after{content:"";position:absolute;right:-45px;top:-76px;width:210px;height:210px;border:22px solid rgba(229,0,125,.22);border-radius:50%;pointer-events:none}
+.top h1{position:relative;z-index:1;margin:0 0 7px;font-size:25px;letter-spacing:.2px}.top p{position:relative;z-index:1;margin:0;color:#e8fff1}
+.creator{position:relative;z-index:1;display:inline-flex;align-items:center;margin-top:15px;padding:7px 12px;border-left:4px solid #ff78bd;border-radius:5px 9px 9px 5px;background:rgba(255,255,255,.14);color:#fff;font-size:14px;font-weight:700;letter-spacing:.1px}
+.card{background:#fff;border:1px solid var(--line);border-top:0;padding:26px 30px;border-radius:0 0 18px 18px;box-shadow:0 12px 30px rgba(0,107,59,.07)}
+.drop{border:2px dashed #8fc8a6;background:#f7fcf8;border-radius:14px;padding:34px 18px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}.drop.over{background:var(--pink-soft);border-color:var(--pink);transform:translateY(-1px)}.drop strong{display:block;font-size:18px;color:var(--green-dark);margin-bottom:6px}.drop small{color:var(--muted)}
+button{border:0;background:var(--green);color:#fff;font-weight:700;padding:12px 20px;border-radius:9px;cursor:pointer;font-size:15px;transition:background .15s,transform .15s}button:hover:not(:disabled){background:var(--green-dark);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}#download{background:var(--pink)}#download:hover:not(:disabled){background:var(--pink-dark)}.secondary{background:#eaf6ee;color:var(--green-dark);border:1px solid #cce6d5}.secondary:hover:not(:disabled){background:#dff1e6;color:var(--green-dark)}
+.status{margin-top:17px;padding:12px 14px;border-radius:9px;background:#f1f7f3;color:#405b49;border:1px solid #e0eee4;min-height:44px}.status.ok{background:#e8f7ed;color:#116044;border-color:#cce9d5}.status.err{background:#fff1f4;color:var(--red);border-color:#f5d1dc}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.stat{background:#f8fcf9;border:1px solid var(--line);border-top:3px solid var(--green);border-radius:11px;padding:15px}.stat:nth-child(2){border-top-color:var(--pink)}.stat:nth-child(3){border-top-color:var(--green)}.stat span{display:block;color:var(--muted);font-size:13px}.stat b{display:block;font-size:22px;color:var(--green-dark);margin-top:3px;overflow-wrap:anywhere}
+.metaGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}.metaItem{padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:9px;background:#fff8fc;min-width:0}.metaItem span{display:block;font-size:12px;color:var(--muted)}.metaItem b{display:block;color:var(--green-dark);font-size:15px;overflow-wrap:anywhere;margin-top:3px}.validation{margin:0 0 18px;padding:13px 15px;border:1px solid #cce9d5;border-left:4px solid var(--green);border-radius:9px;background:#f0faf3;color:#24543a;font-size:14px}.validation.err{background:#fff1f4;border-color:#f2cbd8;border-left-color:var(--red);color:#8e1c2b}.validation ul{margin:7px 0 0;padding-left:20px}.validation li{margin:3px 0}.validation strong{display:block}.validation .pass{color:#087b46;font-weight:700}
+.note{background:var(--green-soft);border:1px solid #cfe8d7;border-left:4px solid var(--pink);color:#345342;padding:13px 15px;border-radius:10px;margin-top:18px;font-size:14px}.details{margin-top:24px}.details h2{font-size:18px;color:var(--green-dark);margin:0 0 10px;padding-left:11px;border-left:4px solid var(--pink)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:360px}table{border-collapse:collapse;width:100%;min-width:1050px;font-size:13px}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{position:sticky;top:0;background:var(--green-dark);color:#fff;z-index:1;border-bottom:3px solid var(--pink)}td.num{text-align:right}tr:nth-child(even) td{background:#f7fbf8}.hidden{display:none!important}.foot{color:var(--muted);font-size:12px;text-align:center;margin:18px 0 0}.pill{display:inline-block;background:var(--pink-soft);color:var(--pink-dark);border:1px solid #f5c9df;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;margin-top:12px}
+@media(max-width:650px){.wrap{margin:12px auto}.top,.card{padding:20px}.top h1{font-size:21px}.stats,.metaGrid{grid-template-columns:1fr}.actions button{width:100%}.creator{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>CHUYỂN PDF SANG EXCEL – MẪU NHCSXH</h1>
+    <p>Tái tạo bảng Excel theo PDF; ghép địa chỉ xuống dòng, gộp ô trống bên phải ở các dòng cộng theo tổ, nhận diện điểm giao dịch và kiểm tra dữ liệu trước khi xuất.</p>
+    <div class="creator">Tạo lập bởi MR. Quân - Tổ trưởng KHTD Đô Lương</div><br>
+    <span class="pill">Bản chuyên cho “Danh sách khoản vay được phê duyệt giải ngân”</span>
+  </header>
+  <main class="card">
+    <div id="drop" class="drop" role="button" tabindex="0" aria-label="Chọn PDF">
+      <strong>Kéo thả file PDF vào đây</strong>
+      <div>hoặc bấm để chọn từ máy tính</div>
+      <small>Hỗ trợ PDF có lớp văn bản, theo mẫu danh sách giải ngân NHCSXH.</small>
+      <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+    </div>
+    <div class="actions">
+      <button id="convert" disabled>Phân tích PDF</button>
+      <button id="download" disabled>Tải Excel theo mẫu (.xlsx)</button>
+      <button id="reset" class="secondary">Làm lại</button>
+    </div>
+    <div id="status" class="status">Chưa chọn file PDF.</div>
+    <section id="results" class="hidden">
+      <div class="stats">
+        <div class="stat"><span>Số dòng khoản vay</span><b id="count">0</b></div>
+        <div class="stat"><span>Số tổ được nhận diện</span><b id="groups">0</b></div>
+        <div class="stat"><span>Tổng số tiền giải ngân</span><b id="total">0 đồng</b></div>
+      </div>
+      <div class="metaGrid">
+        <div class="metaItem"><span>Tên điểm giao dịch</span><b id="metaLocation">—</b></div>
+        <div class="metaItem"><span>Mã điểm giao dịch</span><b id="metaPointCode">—</b></div>
+        <div class="metaItem"><span>Ngày lập</span><b id="metaDate">—</b></div>
+      </div>
+      <div id="validation" class="validation" role="status" aria-live="polite"></div>
+      <div class="details">
+        <h2>Xem trước dữ liệu trích xuất</h2>
+        <div class="tablewrap"><table><thead><tr id="headrow"></tr></thead><tbody id="preview"></tbody></table></div>
+      </div>
+    </section>
+    <div class="note"><b>Nguyên tắc xuất Excel:</b> giữ tiêu đề, logo, thứ tự cột, các dòng cộng theo tổ và tổng cộng; dữ liệu nằm đúng ô và sửa được trực tiếp. Công cụ ghép địa chỉ nhiều dòng theo tọa độ trong PDF, tự nhận diện tên/mã điểm giao dịch và ngày lập, đồng thời kiểm tra thiếu dữ liệu và đối chiếu tổng trước khi cho xuất file. Mã tổ, mã khách hàng, mã khoản vay được lưu dạng văn bản; không cố định dòng hoặc cột trong Excel.</div>
+    <p class="foot">Tài liệu được xử lý trong trình duyệt trên máy tính. Cần kết nối Internet để tải thư viện PDF và Excel; nội dung PDF không được gửi lên máy chủ.</p>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const headers = ["STT","Mã Tổ","Mã khách hàng","Tên khách hàng","Địa chỉ","Mã khoản vay","Tên sản phẩm vay","Nguồn vốn","Số tiền giải ngân","Kỳ giải ngân","Ghi chú"];
+  // Logo NHCSXH lấy từ mẫu Excel người dùng cung cấp.
+  const logoBase64 = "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";
+  // Vị trí ranh giới 11 cột của biểu mẫu PDF 865 x 625 points.
+  const bounds = [19.9,47.99,104.86,174.92,287.93,446.06,537.00,603.94,662.01,750.07,790.86,844.12];
+  let selectedFile=null, parsed=null;
+  if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const clean=s=>String(s??"").replace(/\s+/g," ").trim();
+  const digits=s=>String(s??"").replace(/[^0-9]/g,"");
+  const amountOf=s=>Number(digits(s)||0);
+  function setStatus(msg,kind=""){const el=$("status");el.textContent=msg;el.className="status"+(kind?" "+kind:"");}
+  function colAt(x,width){const k=width/865;for(let i=0;i<bounds.length-1;i++)if(x>=bounds[i]*k-1.5&&x<bounds[i+1]*k+1.5)return i;return -1;}
+  // Xử lý theo tọa độ từng mẩu chữ thay vì chỉ gom các chữ cùng một dòng.
+  // Cách này giữ được địa chỉ bị xuống dòng nhưng vẫn thuộc cùng một ô của bản PDF.
+  function buildPageData(items,viewport){
+    const points=[];
+    for(const it of items){
+      if(!it.str||!it.str.trim()||!it.transform)continue;
+      const p=viewport.convertToViewportPoint(it.transform[4],it.transform[5]);
+      const text=clean(it.str.replace(/[\r\n]+/g," "));
+      if(!text)continue;
+      points.push({x:p[0],y:p[1],text,col:colAt(p[0],viewport.width)});
+    }
+    points.sort((a,b)=>a.y-b.y||a.x-b.x);
+    const lines=[];
+    for(const point of points){
+      let target=null;
+      for(let i=lines.length-1;i>=0;i--){
+        if(Math.abs(lines[i].y-point.y)<=2.8){target=lines[i];break;}
+        if(lines[i].y<point.y-2.8)break;
+      }
+      if(!target){target={y:point.y,parts:[]};lines.push(target);}
+      target.parts.push(point);
+    }
+    for(const line of lines){
+      line.parts.sort((a,b)=>a.x-b.x);
+      line.cells=Array.from({length:11},()=>[]);
+      for(const point of line.parts){if(point.col>=0&&point.col<11)line.cells[point.col].push(point.text);}
+      line.cells=line.cells.map(parts=>clean(parts.join(" ")));
+      line.text=clean(line.parts.map(part=>part.text).join(" "));
+      line.y=line.parts.reduce((sum,part)=>sum+part.y,0)/line.parts.length;
+    }
+    lines.sort((a,b)=>a.y-b.y);
+    return {points,lines,width:viewport.width};
+  }
+  function extractHeader(pages){
+    const first=pages[0]?.lines||[];
+    const lineText=first.map(line=>line.text);
+    const full=clean(lineText.join(" "));
+    let location="",pointCode="",reportDate="";
+    const headerLine=lineText.find(t=>/Tên\s+điểm\s+giao\s+dịch/i.test(t)&&/Mã\s+điểm\s+giao\s+dịch/i.test(t))||full;
+    let m=headerLine.match(/Tên\s+điểm\s+giao\s+dịch\s*:?\s*(.*?)\s+Mã\s+điểm\s+giao\s+dịch\s*:?\s*([A-Z0-9]+)/i);
+    if(m){location=clean(m[1]);pointCode=clean(m[2]);}
+    if(!location||!pointCode){
+      const afterName=headerLine.match(/Tên\s+điểm\s+giao\s+dịch\s*:?\s*(.*?)(?=\s+Mã\s+điểm\s+giao\s+dịch|$)/i);
+      const code=headerLine.match(/Mã\s+điểm\s+giao\s+dịch\s*:?\s*([A-Z0-9]+)/i);
+      if(!location&&afterName)location=clean(afterName[1]);
+      if(!pointCode&&code)pointCode=clean(code[1]);
+    }
+    for(const t of lineText){
+      const dm=t.match(/Ngày\s*:?\s*(\d{1,2}\s*[\/.\-]\s*\d{1,2}\s*[\/.\-]\s*\d{4})/i);
+      if(dm){reportDate=dm[1].replace(/\s+/g,"");break;}
+    }
+    return {location,pointCode,reportDate};
+  }
+  function parsePages(pages){
+    const events=[],groups=new Map();let currentCode="",totalInPdf=null;
+    const meta=extractHeader(pages);
+    for(const page of pages){
+      const detailCandidates=[];
+      for(const line of page.lines){
+        const cells=line.cells,joined=line.text;
+        if(/Tổng\s*cộng\s*:/i.test(joined)){
+          const val=amountOf(cells[8]);
+          if(val)totalInPdf=val;
+          else{const ns=joined.match(/[0-9][0-9.\s,]{5,}/g);if(ns&&ns.length)totalInPdf=amountOf(ns[ns.length-1]);}
+          continue;
+        }
+        if(/Cộng\s*\(theo\s*tổ\)/i.test(joined)){
+          const m=joined.match(/Cộng\s*\(theo\s*tổ\)\s*-\s*(.+?)(?:\s*:|$)/i);
+          const leader=m?clean(m[1]):"";
+          let val=amountOf(cells[8]);
+          if(!val){const ns=joined.match(/[0-9][0-9.\s,]{5,}/g);if(ns&&ns.length)val=amountOf(ns[ns.length-1]);}
+          events.push({type:"subtotal",code:currentCode,leader,amount:val});
+          if(currentCode){const g=groups.get(currentCode)||{leader:"",count:0,total:0};g.leader=leader;g.pdfTotal=val;groups.set(currentCode,g);}
+          continue;
+        }
+        const stt=digits(cells[0]),customer=digits(cells[2]),loan=digits(cells[5]),amt=amountOf(cells[8]);
+        if(!/^\d{1,2}$/.test(stt)||!/^\d{10}$/.test(customer)||!/^\d{14,18}$/.test(loan)||!amt)continue;
+        const foundCode=digits(cells[1]);if(/^\d{7}$/.test(foundCode))currentCode=foundCode;
+        const row={stt:Number(stt),code:currentCode,customer,name:clean(cells[3]),address:"",loan,product:clean(cells[6]),source:clean(cells[7]),amount:amt,period:digits(cells[9]),note:clean(cells[10])};
+        const ev={type:"detail",row};events.push(ev);detailCandidates.push({row,y:line.y});
+        const g=groups.get(currentCode)||{leader:"",count:0,total:0};g.count++;g.total+=amt;groups.set(currentCode,g);
+      }
+      // Địa chỉ có thể có một hoặc nhiều dòng. Gán từng mẩu chữ ở cột Địa chỉ
+      // cho bản ghi có đường cơ sở gần nhất, không lấy nhầm số ở cột Kỳ/Ghi chú.
+      const addressParts=new Map(detailCandidates.map(c=>[c.row,[]]));
+      for(const point of page.points){
+        if(point.col!==4)continue;
+        let closest=null,best=Infinity;
+        for(const candidate of detailCandidates){
+          const delta=Math.abs(candidate.y-point.y);
+          if(delta<best){best=delta;closest=candidate;}
+        }
+        if(closest&&best<=9.5)addressParts.get(closest.row).push(point);
+      }
+      for(const candidate of detailCandidates){
+        const fragments=(addressParts.get(candidate.row)||[]).sort((a,b)=>a.y-b.y||a.x-b.x);
+        candidate.row.address=clean(fragments.map(p=>p.text).join(" "));
+      }
+    }
+    const records=events.filter(e=>e.type==="detail").map(e=>e.row);
+    const summaries=Array.from(groups.entries()).map(([code,g])=>({code,...g}));
+    const total=records.reduce((sum,row)=>sum+row.amount,0);
+    const result={events,records,summaries,total,totalInPdf,...meta};
+    result.validation=validateData(result);
+    return result;
+  }
+  function validateData(data){
+    const errors=[],warnings=[];
+    if(!data.location)errors.push("Không nhận diện được tên điểm giao dịch.");
+    if(!data.pointCode)errors.push("Không nhận diện được mã điểm giao dịch.");
+    if(!data.reportDate)errors.push("Không nhận diện được ngày lập báo cáo.");
+    if(!data.records.length)errors.push("Không nhận diện được khoản vay nào.");
+    const missingAddress=data.records.filter(r=>!r.address||/^\d+$/.test(r.address));
+    const missingCustomer=data.records.filter(r=>!/^\d{10}$/.test(r.customer||""));
+    const missingLoan=data.records.filter(r=>!/^\d{14,18}$/.test(r.loan||""));
+    const missingGroup=data.records.filter(r=>!/^\d{7}$/.test(r.code||""));
+    if(missingAddress.length)errors.push(`${missingAddress.length} dòng thiếu hoặc nhận diện sai địa chỉ (ví dụ STT ${missingAddress.slice(0,8).map(r=>r.stt).join(", ")}).`);
+    if(missingCustomer.length)errors.push(`${missingCustomer.length} dòng thiếu/sai mã khách hàng.`);
+    if(missingLoan.length)errors.push(`${missingLoan.length} dòng thiếu/sai mã khoản vay.`);
+    if(missingGroup.length)errors.push(`${missingGroup.length} dòng thiếu/sai mã tổ.`);
+    const subtotalMismatch=data.summaries.filter(g=>g.pdfTotal!=null&&g.pdfTotal!==g.total);
+    if(subtotalMismatch.length)errors.push(`${subtotalMismatch.length} tổ có tổng chi tiết không khớp dòng “Cộng theo tổ”.`);
+    if(data.totalInPdf==null)warnings.push("Không tìm thấy dòng Tổng cộng trên PDF.");
+    else if(data.totalInPdf!==data.total)errors.push(`Tổng chi tiết (${data.total.toLocaleString("vi-VN")}) không khớp tổng PDF (${data.totalInPdf.toLocaleString("vi-VN")}).`);
+    if(data.summaries.some(g=>g.pdfTotal==null))warnings.push("Có tổ chưa nhận diện được dòng cộng theo tổ.");
+    return {errors,warnings,canExport:errors.length===0};
+  }
+  function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function showPreview(data){
+    $("results").classList.remove("hidden");
+    $("count").textContent=data.records.length.toLocaleString("vi-VN");
+    $("groups").textContent=data.summaries.length.toLocaleString("vi-VN");
+    $("total").textContent=data.total.toLocaleString("vi-VN")+" đồng";
+    $("metaLocation").textContent=data.location||"Chưa nhận diện";
+    $("metaPointCode").textContent=data.pointCode||"Chưa nhận diện";
+    $("metaDate").textContent=data.reportDate||"Chưa nhận diện";
+    const v=data.validation;
+    const validationEl=$("validation");
+    validationEl.className="validation"+(v.errors.length?" err":"");
+    let validationHtml=v.errors.length
+      ? `<strong>Chưa thể xuất Excel: phát hiện ${v.errors.length} lỗi cần kiểm tra.</strong><ul>${v.errors.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>`
+      : `<strong class="pass">Đã kiểm tra các trường bắt buộc: ${data.records.length} khoản vay, ${data.summaries.length} tổ, địa chỉ và mã nhận diện đã đầy đủ.</strong>`;
+    if(v.warnings.length)validationHtml+=`<ul>${v.warnings.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
+    validationEl.innerHTML=validationHtml;
+    $("headrow").innerHTML=headers.map(h=>`<th>${escapeHtml(h)}</th>`).join("");
+    $("preview").innerHTML=data.records.slice(0,20).map(r=>{
+      const a=[r.stt,r.code,r.customer,r.name,r.address,r.loan,r.product,r.source,r.amount.toLocaleString("vi-VN"),r.period,r.note];
+      return "<tr>"+a.map((v,i)=>`<td class="${i===8?"num":""}">${escapeHtml(v)}</td>`).join("")+"</tr>";
+    }).join("");
+    $("download").disabled=!v.canExport;
+  }
+  const thin={style:"thin",color:{argb:"FF000000"}};
+  const border={top:thin,left:thin,bottom:thin,right:thin};
+  const cols=[2.66,2,4.44,.66,.66,3.66,.11,15.55,4.78,13.66,.33,2.33,.78,1.78,7,7.1,.11,7,15.1,3.33,2.1,.33,5.33,9.33,.33,6.44,1.33,6.78,13.33,2.66,.33,4.78,1];
+  const mergeRow=(ws,row,merges)=>merges.forEach(m=>ws.mergeCells(`${m[0]}${row}:${m[1]}${row}`));
+  function styleRange(ws,range,style){ws.getCell(range).style={...ws.getCell(range).style,...style};}
+  function makeWorkbook(data){
+    const wb=new ExcelJS.Workbook();wb.subject="Danh sách khoản vay được phê duyệt giải ngân";wb.created=new Date();
+    // Không cố định hàng/cột; người dùng có thể cuộn tự do trong bảng.
+    const ws=wb.addWorksheet("Danh sách giải ngân",{views:[{showGridLines:false}]});
+    ws.columns=cols.map(width=>({width}));
+    ws.pageSetup={paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.2,right:.2,top:.35,bottom:.35,header:.15,footer:.15},horizontalDpi:300,verticalDpi:300};
+    ws.pageSetup.printArea="A1:AG";
+    // Không thêm nội dung chân trang; bỏ dòng PGD và số trang ở cuối mỗi trang in.
+    const logoId=wb.addImage({base64:"data:image/png;base64,"+logoBase64,extension:"png"});
+    ws.addImage(logoId,{tl:{col:0,row:0},ext:{width:62,height:66}});
+    // Phần đầu trang.
+    ws.mergeCells("AB1:AG1");ws.getCell("AB1").value="Mẫu số 05/GDX";
+    ws.mergeCells("E2:O2");ws.getCell("E2").value="NGÂN HÀNG CHÍNH SÁCH XÃ HỘI";
+    ws.mergeCells("F3:J3");ws.getCell("F3").value="PGD Đô Lương - Chi nhánh Nghệ An";
+    ws.mergeCells("J4:AB4");ws.getCell("J4").value="DANH SÁCH KHOẢN VAY ĐƯỢC PHÊ DUYỆT GIẢI NGÂN";
+    ws.mergeCells("J5:AB5");ws.getCell("J5").value=data.reportDate?`Ngày ${data.reportDate}`:"";
+    ws.mergeCells("F7:M7");ws.getCell("F7").value="Tên điểm giao dịch: "+(data.location||"");
+    ws.mergeCells("O7:U7");ws.getCell("O7").value="Mã điểm giao dịch: "+(data.pointCode||"");
+    ws.mergeCells("Z7:AF7");ws.getCell("Z7").value="Đơn vị tính: đồng";
+    ["AB1:AG1","E2:O2","F3:J3","J4:AB4","J5:AB5","F7:M7","O7:U7","Z7:AF7"].forEach(r=>{
+      const c=ws.getCell(r.split(":")[0]);c.font={name:"Times New Roman",size:10,bold:r!=="J5:AB5",italic:r==="J5:AB5"};c.alignment={vertical:"middle",horizontal:r==="F7:M7"||r==="O7:U7"?"left":"center"};
+    });
+    ws.getCell("AB1").alignment={horizontal:"right",vertical:"middle"};ws.getCell("E2").font={name:"Times New Roman",size:12,bold:true};ws.getCell("F3").font={name:"Times New Roman",size:11,bold:true};ws.getCell("J4").font={name:"Times New Roman",size:14,bold:true};
+    // Kẻ một đường ngang mảnh bên dưới toàn bộ dòng "PGD Đô Lương - Chi nhánh Nghệ An" (vùng gộp F3:J3).
+    for(let c=6;c<=10;c++){const cell=ws.getRow(3).getCell(c);cell.border={...cell.border,bottom:thin};}
+    ws.getRow(1).height=18;ws.getRow(2).height=21;ws.getRow(3).height=19;ws.getRow(4).height=23;ws.getRow(5).height=17;ws.getRow(6).height=7;ws.getRow(7).height=22;ws.getRow(8).height=8;
+    // Tiêu đề bảng. Vùng cột theo mẫu Excel người dùng cung cấp (A:AG).
+    const headerMerges=[["A","B"],["C","F"],["G","H"],["I","K"],["L","R"],["T","W"],["X","Y"],["Z","AB"],["AD","AG"]];
+    mergeRow(ws,9,headerMerges);
+    const headerCells={A:"STT",C:"Mã Tổ",G:"Mã\nkhách hàng",I:"Tên khách hàng",L:"Địa chỉ",S:"Mã khoản vay",T:"Tên sản\nphẩm vay",X:"Nguồn vốn",Z:"Số tiền giải ngân",AC:"Kỳ giải ngân",AD:"Ghi chú"};
+    Object.entries(headerCells).forEach(([cell,value])=>ws.getCell(cell+"9").value=value);
+    ws.getRow(9).height=34;
+    const headerStyle={font:{name:"Times New Roman",size:10,bold:true},alignment:{horizontal:"center",vertical:"middle",wrapText:true},border};
+    for(let c=1;c<=33;c++)ws.getRow(9).getCell(c).style=headerStyle;
+    // Ghi dữ liệu và dòng cộng theo đúng thứ tự xuất hiện trong PDF.
+    let r=10;const bodyMerges=[["A","B"],["C","F"],["G","H"],["I","K"],["L","R"],["T","W"],["X","Y"],["Z","AB"],["AD","AG"]];
+    const groupSubtotals=new Map();
+    for(const ev of data.events){
+      if(ev.type==="detail"){
+        const d=ev.row;mergeRow(ws,r,bodyMerges);
+        const values={A:d.stt,C:d.code,G:d.customer,I:d.name,L:d.address,S:d.loan,T:d.product,X:d.source,Z:d.amount,AC:d.period,AD:d.note};
+        Object.entries(values).forEach(([col,val])=>{ws.getCell(`${col}${r}`).value=(val===undefined?"":val);});
+        for(let c=1;c<=33;c++){const cell=ws.getRow(r).getCell(c);cell.border=border;cell.font={name:"Times New Roman",size:9.5};cell.alignment={vertical:"middle",horizontal:"center",wrapText:true};}
+        ["I","L","AD"].forEach(col=>ws.getCell(`${col}${r}`).alignment={vertical:"middle",horizontal:"left",wrapText:true});
+        ws.getCell(`Z${r}`).numFmt="#,##0";ws.getCell(`Z${r}`).alignment={vertical:"middle",horizontal:"right"};
+        ["C","G","S"].forEach(col=>ws.getCell(`${col}${r}`).numFmt="@" );
+        ws.getRow(r).height=22;r++;
+      }else if(ev.type==="subtotal"){
+        mergeRow(ws,r,[["A","B"],["C","F"],["G","H"],["I","K"],["L","R"],["S","Y"],["Z","AB"],["AC","AG"]]);
+        ws.getCell(`S${r}`).value=`Cộng (theo tổ) - ${ev.leader||""} :`;
+        ws.getCell(`Z${r}`).value=ev.amount||0;ws.getCell(`Z${r}`).numFmt="#,##0";
+        for(let c=1;c<=33;c++){const cell=ws.getRow(r).getCell(c);cell.border=border;cell.font={name:"Times New Roman",size:10,bold:true,italic:true};cell.alignment={vertical:"middle",horizontal:"center"};}
+        ws.getCell(`S${r}`).alignment={vertical:"middle",horizontal:"left",italic:true};ws.getCell(`Z${r}`).alignment={vertical:"middle",horizontal:"right"};
+        ws.getRow(r).height=21;groupSubtotals.set(ev.code,ev.amount);r++;
+      }
+    }
+    // Tổng cộng cuối danh sách; ưu tiên số tiền in trên PDF, đồng thời thông báo nếu chênh với phép cộng chi tiết.
+    mergeRow(ws,r,[["A","B"],["C","F"],["G","H"],["I","K"],["L","R"],["S","W"],["X","Y"],["Z","AB"],["AC","AG"]]);
+    ws.getCell(`S${r}`).value="Tổng cộng:";ws.getCell(`Z${r}`).value=data.totalInPdf??data.total;ws.getCell(`Z${r}`).numFmt="#,##0";
+    for(let c=1;c<=33;c++){const cell=ws.getRow(r).getCell(c);cell.border=border;cell.font={name:"Times New Roman",size:11,bold:true};cell.alignment={vertical:"middle",horizontal:"center"};}
+    ws.getCell(`S${r}`).alignment={horizontal:"center",vertical:"middle"};ws.getCell(`Z${r}`).alignment={horizontal:"right",vertical:"middle"};ws.getRow(r).height=24;r++;
+    r++; // dòng trống giữa bảng và khu vực ký tên.
+    // Khu vực chữ ký theo mẫu báo cáo gốc.
+    ws.mergeCells(`A${r}:K${r}`);ws.mergeCells(`L${r}:W${r}`);ws.mergeCells(`X${r}:AG${r}`);
+    ws.getCell(`A${r}`).value="CÁN BỘ TÍN DỤNG";ws.getCell(`L${r}`).value="TRƯỞNG PHÒNG KH-TD/\nTỔ TRƯỞNG TỔ KH-TD";ws.getCell(`X${r}`).value="GIÁM ĐỐC";
+    ["A","L","X"].forEach(col=>{ws.getCell(`${col}${r}`).font={name:"Times New Roman",size:11,bold:true};ws.getCell(`${col}${r}`).alignment={horizontal:"center",vertical:"middle",wrapText:true};});ws.getRow(r).height=33;r++;
+    ws.mergeCells(`A${r}:K${r}`);ws.mergeCells(`L${r}:W${r}`);ws.mergeCells(`X${r}:AG${r}`);
+    ws.getCell(`A${r}`).value="(Ký, ghi rõ họ tên)";ws.getCell(`L${r}`).value="(Ký, ghi rõ họ tên)";ws.getCell(`X${r}`).value="(Ký tên, đóng dấu)";
+    ["A","L","X"].forEach(col=>{ws.getCell(`${col}${r}`).font={name:"Times New Roman",size:10,italic:true};ws.getCell(`${col}${r}`).alignment={horizontal:"center",vertical:"middle"};});ws.getRow(r).height=22;
+    // Không chèn tên người tạo lập vào nội dung hoặc phần in của file Excel.
+    ws.pageSetup.printArea=`A1:AG${r}`;
+    // Căn lề và định dạng vùng nội dung; không chuyển dữ liệu sang dạng ảnh.
+    ws.getColumn(1).alignment={horizontal:"center"};
+    ws.autoFilter=null;
+    return wb;
+  }
+  async function convert(){
+    if(!selectedFile)return;
+    if(!window.pdfjsLib||!window.ExcelJS){setStatus("Không tải được thư viện xử lý. Hãy kiểm tra Internet rồi mở lại file HTML.","err");return;}
+    $("convert").disabled=true;$("download").disabled=true;$("results").classList.add("hidden");setStatus("Đang đọc PDF và nhận diện bảng dữ liệu...");
+    try{
+      const pdf=await pdfjsLib.getDocument({data:await selectedFile.arrayBuffer()}).promise;const pages=[];
+      for(let p=1;p<=pdf.numPages;p++){setStatus(`Đang phân tích trang ${p}/${pdf.numPages}...`);const page=await pdf.getPage(p);const viewport=page.getViewport({scale:1});const content=await page.getTextContent();pages.push(buildPageData(content.items,viewport));}
+      parsed=parsePages(pages);
+      if(!parsed.records.length)throw new Error("Không nhận diện được dòng dữ liệu. PDF có thể là bản scan dạng ảnh hoặc không đúng mẫu danh sách giải ngân NHCSXH.");
+      showPreview(parsed);
+      let message=`Đã đọc ${parsed.records.length} khoản vay thuộc ${parsed.summaries.length} tổ. Tổng chi tiết: ${parsed.total.toLocaleString("vi-VN")} đồng.`;
+      if(parsed.validation.errors.length)message+=` Phát hiện ${parsed.validation.errors.length} lỗi; nút xuất Excel đã khóa để tránh xuất sai dữ liệu.`;
+      else if(parsed.validation.warnings.length)message+=` Có ${parsed.validation.warnings.length} cảnh báo cần lưu ý.`;
+      else message+=" Các kiểm tra dữ liệu đều đạt.";
+      setStatus(message,parsed.validation.errors.length?"err":"ok");
+    }catch(e){console.error(e);setStatus(e.message||"Có lỗi khi xử lý PDF.","err");}
+    finally{$("convert").disabled=false;}
+  }
+  async function download(){
+    if(!parsed)return;try{setStatus("Đang tạo bảng Excel có định dạng...");const wb=makeWorkbook(parsed);const buffer=await wb.xlsx.writeBuffer();const blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(selectedFile.name.replace(/\.pdf$/i,"")||"Danh_sach_giai_ngan")+"_Excel_theo_mau.xlsx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);setStatus("Đã tạo file Excel theo mẫu. Hãy mở bằng Microsoft Excel để chỉnh sửa dữ liệu.","ok");}catch(e){console.error(e);setStatus("Không thể tạo file Excel: "+(e.message||e),"err");}}
+  function loadFile(file){if(!/\.pdf$/i.test(file.name)){setStatus("Vui lòng chọn file PDF.","err");return;}selectedFile=file;parsed=null;$("convert").disabled=false;$("download").disabled=true;$("results").classList.add("hidden");setStatus(`Đã chọn ${file.name} (${(file.size/1024/1024).toFixed(2)} MB). Nhấn “Phân tích PDF”.`);}
+  $("drop").addEventListener("click",()=>$("file").click());$("drop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click();}});
+  $("file").addEventListener("change",e=>{if(e.target.files[0])loadFile(e.target.files[0]);});
+  $("drop").addEventListener("dragover",e=>{e.preventDefault();$("drop").classList.add("over");});$("drop").addEventListener("dragleave",()=>$("drop").classList.remove("over"));
+  $("drop").addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");if(e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0]);});
+  $("convert").addEventListener("click",convert);$("download").addEventListener("click",download);
+  $("reset").addEventListener("click",()=>{selectedFile=null;parsed=null;$("file").value="";$("convert").disabled=true;$("download").disabled=true;$("results").classList.add("hidden");setStatus("Chưa chọn file PDF.");});
+})();
+</script>
+</body>
+</html>
